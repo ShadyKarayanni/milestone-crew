@@ -28,6 +28,9 @@ Gap if: the problem is not stated, or there is no way to tell when it is solved.
   <Any extra working rules.>
 - Parallelism: at most <N> agents at once, builders, QA prep and QA included
   (<user>, <date>). The lead follows this without asking again.
+- Limits per agent: aim for <5> minutes, stop at <8>, never over <250k> tokens.
+- Subagents may split separable work across their own subagents: max 3 at once,
+  one level deep, own files only.
 
 Gap if: the user wants different limits or a different state file, or the
 max agents at once was never asked. Otherwise the defaults stand.

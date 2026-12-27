@@ -75,6 +75,8 @@ For every milestone:
    - Builders code against the plan's Interfaces, never against another
      builder's unfinished code. An interface that is not fixed yet is fixed
      first, by the agent the plan names.
+   - Size each task to the agent limits (section 7). If it will not fit, split
+     it now, into more builders or a follow-up.
    - Shared files (a router, an index, a scene root) get one named builder,
      or minimal edits only (e.g. one mount line). If two builders must touch
      one file, give each an exact region (a function, a block) plus the
@@ -156,6 +158,10 @@ straight to a builder.
 - Never read big files, logs or lockfiles. Ask a subagent for the conclusion.
 - Every brief ends with the reply rule: "Reply in 200 words or fewer. No pasted
   code. List changed files by path." QA: "150 words or fewer."
+- Subagents can launch their own subagents. A builder, QA or research agent with
+  separable work splits it and runs the parts in parallel (max 3 at once, one
+  level deep). Same rules for the parts: own files only, never two agents on one
+  file, short replies. The parent waits, checks the results and sends one report.
 - Put shared context in the state file once. Briefs say "read PLAN.md first"
   instead of repeating it.
 
@@ -226,9 +232,13 @@ numbers worthless. So every browser run goes through `scripts/browser.mjs`
 
 ## 7. Resilience
 
+- Limits for every agent: aim for 5 minutes, stop at 8 minutes, never go over
+  250k tokens. Put them in every brief. Past a limit, the lead tells the agent
+  to wrap up (SendMessage), then gives what is left to a fresh agent.
 - Tell every builder to keep its context lean (grep, small reads, few
-  screenshots). If it runs low, it stops at a state that compiles and does
-  not crash, and writes `HANDOFF.md` in the scratch dir.
+  screenshots). Near a limit, it stops at a state that compiles and does not
+  crash, and writes `HANDOFF.md` in the scratch dir: what is done and exactly
+  what is left.
 - A stopped or killed agent often cannot be resumed. Save its handoff (or its
   last reply) to a file right away; a half-written file may crash the app.
   Relaunch with the relaunch template: step 1 is "get it compiling and
