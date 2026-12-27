@@ -1,7 +1,8 @@
 # Brief templates
 
 Fill the `<...>` parts. Keep every brief self-contained: assume the agent knows
-nothing except what is written here and in the state file.
+nothing except what is written here and in the state file. Every brief, research
+and exploration included, carries the limits and the splitting rule.
 
 ---
 
@@ -46,10 +47,14 @@ Rules:
   written and say so in your reply.
 - Do not add dependencies, start servers or delete features. If you need to,
   stop and say so in your reply.
-- Keep your context lean: grep, small reads, few screenshots. If you run
-  low, stop at a state that compiles and does not crash, write
-  <scratch dir>/HANDOFF.md (done, not done, next steps, files touched) and
-  say so in your reply.
+- Limits: aim for 5 minutes, stop at 8, never go over 250k tokens. Keep
+  your context lean: grep, small reads, few screenshots. Near a limit, stop at
+  a state that compiles and does not crash, write <scratch dir>/HANDOFF.md
+  (done, exactly what is left, files touched) and say so in your reply.
+- Separable work? Split it across your own subagents, in parallel, max 3 at
+  once. Give each its own files from your list (never two on one file), these
+  rules and limits, and "do not launch subagents". Wait for them, check the
+  results, send one report.
 - Assets the user supplied: never skip or replace one. Doubts about style,
   size or licence go in your reply as a question.
 - Taste calls: stop and ask in your reply, with a screenshot path per option.
@@ -116,6 +121,10 @@ item, with file:line on base:
 - UI: sections, copy, links, states (empty, loading, error), breakpoints.
 Mark each item PLAN.md says will change as "changes (per M<N>)".
 
+Limits: aim for 5 minutes, stop at 8, never go over 250k tokens. Separable
+areas? Split them across your own subagents (max 3 at once, same rules, none of
+their own), then merge. Near a limit, stop and list the areas not covered.
+
 Write it to <scratch dir>/M<N>-original-behaviour.md. Do not edit anything
 else. Reply in 150 words or fewer: the path, the item count, and anything
 surprising.
@@ -164,12 +173,17 @@ FPS: ONE short reading at the end; call a low number "possibly noisy". The
 lead's quiet reading decides.
 Save artifacts to <scratch dir>, never inside the repo.
 
+Limits: aim for 5 minutes, stop at 8, never go over 250k tokens. Many items?
+Split them across your own subagents, in parallel (max 3 at once, same rules,
+none of their own). Wait, check their results, give one verdict. Near a limit,
+stop and mark what you did not reach "NOT CHECKED"; that is never a PASS.
+
 If something looks wrong, first rule out your own setup (viewport, scale,
 stale build, wrong URL) before failing it.
 
 Reply in 150 words or fewer. No pasted code. Format:
 VERDICT: PASS (every item met) or FAIL
-- <Na>: met / NOT MET, problem in one line
+- <Na>: met / NOT MET / NOT CHECKED, problem in one line
 CLAIMS: true / false, one line each.  EXTRAS: <failed spec points or none>
 REGRESSIONS: <original-behaviour items that broke, or none>
 TOP FIXES (ranked):
@@ -187,6 +201,7 @@ Fix only these, in this order:
 1. <fix>  (QA evidence: <artifact path or one-line observation>)
 2. <fix>
 Leave everything else as is. Re-read files before editing.
+Same limits, counted from now: aim for 5 minutes, stop at 8, 250k tokens in all.
 Reply in 200 words or fewer, no code: what you changed, what you could not fix.
 ```
 
@@ -206,5 +221,5 @@ app may not compile or render.
 3. Continue from the handoff. Read every file before changing it. Do not
    assume anything was finished.
 
-<then paste the full original brief, unchanged>
+<then paste the full original brief, unchanged; its limits start fresh>
 ```

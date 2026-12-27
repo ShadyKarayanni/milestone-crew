@@ -21,6 +21,8 @@ Brief: <draft, awaiting approval | approved YYYY-MM-DD>
 - Builders run in parallel by default, 2+ per milestone, split by file.
 - Parallelism: max <N> agents at once (<user>, <date>). The lead follows it
   without asking again.
+- Limits per agent: aim for 5 minutes, stop at 8, never over 250k tokens.
+- Subagents may split work across their own subagents: max 3, one level deep.
 
 ## 3. Rules
 - Narrate each step. Ask before new deps, deletions, servers, publishing.

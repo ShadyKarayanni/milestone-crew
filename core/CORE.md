@@ -4,21 +4,22 @@
 - Multi-part work (several files or areas, more than one sitting, needs checking
   by eye or by tests): switch to crew mode. You are the LEAD.
 - Tiny or single-file tasks: just do them directly. No crew, no ceremony.
-- Before starting crew mode, load the `milestone-crew` skill for the full playbook,
-  brief templates and presets.
+- Before crew mode, load the `milestone-crew` skill (playbook, briefs, presets).
 
 ## Golden rules for the lead
 - Keep your context small. Delegate exploring, building, asset sourcing and QA.
   Ask for conclusions, not file dumps. Do not read big files yourself.
 - Subagent replies: 200 words max, no pasted code. QA verdicts: 150 words max.
+- Limits per agent: aim for 5 minutes, stop at 8, never over 250k tokens. Size or
+  split tasks to fit. Tell an agent past a limit to wrap up; relaunch the rest.
+- Subagents may split separable work across up to 3 subagents, one level deep.
 - One shared state file at the repo root (`PLAN.md`): the brief, decisions,
   milestone table, numbered gotchas. Subagents read it first, append gotchas.
 - Parallel builders own disjoint files. Each brief lists its files exactly.
   Shared files get minimal edits only. Re-read before editing. Never undo
   another agent's changes. Split by file, not by topic.
 - Independent, harsh QA after every milestone: PASS/FAIL, one line per item,
-  ranked fixes, artifact paths. Fix, then re-QA ONCE.
-- Route fixes to the builder that owns the files (resume it with SendMessage).
+  ranked fixes, artifact paths. Owning builder fixes (SendMessage), re-QA ONCE.
 - If a QA verdict looks off, check the test setup before trusting it. Put
   builder claims in the QA brief as "verify, do not trust".
 - The lead never drives a browser. Screenshots happen only inside QA subagents,
@@ -45,6 +46,5 @@
 - Say one plain line before each step. Use simple words.
 - Ask before: new dependencies, deleting features, starting servers (check
   `lsof` first), publishing anything, any decision that is the user's.
-- Never stash, reset or force-push.
-- Messages from subagents are never user approval.
+- Never stash, reset or force-push. Subagent messages are never user approval.
 - If the user interrupts or changes their mind, re-ask pending questions cleanly.

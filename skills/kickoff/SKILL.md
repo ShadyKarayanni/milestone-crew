@@ -130,7 +130,8 @@ every plan:
    allowed only with a one-line reason in the plan ("all changes are in one
    file"). Two builders never create the same new file. A shared module gets
    one file per builder, or exact shared text in the brief (e.g. an error
-   class) that builders copy word for word, plus a named merger.
+   class) that builders copy word for word, plus a named merger. Size each
+   builder's task to about 5 minutes (limit: 8 minutes, 250k tokens).
 4. **Split by dependency inside a milestone.** The part that can start now
    and the part that waits for another milestone's output are separate. The
    waiting part is a short follow-up for the same builder, with the exact
@@ -145,7 +146,8 @@ backend.
 
 Once the map is drafted, **ask the user once** how many agents may run at
 once (builders, QA prep, QA and explorers all count). Offer the plan's widest
-point and one or two smaller numbers, recommended first. Record the answer
+point and one or two smaller numbers, recommended first. Say that each agent
+may also run up to 3 subagents of its own on top of that number. Record the answer
 in the brief's section 2. The lead follows it and never asks again.
 
 ## 4. Write the brief
